@@ -1,5 +1,7 @@
 const btnSearch = document.getElementById('btnSearch');
 function searchDestination() {
+    document.getElementById('header').textContent = "Search Results";
+    document.getElementById('subheader').textContent = '';
     const input = document.getElementById('searchInput').value.toLowerCase();
     const resultDiv = document.getElementById('result');
     resultDiv.innerHTML = '';
@@ -10,25 +12,58 @@ function searchDestination() {
         const country = data.countries.find(item => item.name.toLowerCase() === input);
         const temple = input === 'temple';
         const beach = input === 'beach';
+        const allcountries = input === "country";
 
         if (country) {
             country.cities.forEach(city => {
-                resultDiv.innerHTML += `<h2>${city.name}</h2>`;
-                resultDiv.innerHTML += `<img src="${city.imageUrl}" alt="hjh">`;
-                resultDiv.innerHTML += `<p>${city.description}</p>`;
+                resultDiv.innerHTML += `
+                    <article class="card">
+                        <img src="${city.imageUrl}" alt="${city.name}">
+                        <div class="card-content">
+                            <h2>${city.name}</h2>
+                            <p>${city.description}</p>
+                        </div>
+                    </article>
+                `;
             });
         } else if (temple) {
             data.temples.forEach(temple => {
-                resultDiv.innerHTML += `<h2>${temple.name}</h2>`;
-                resultDiv.innerHTML += `<img src="${temple.imageUrl}" alt="hjh">`;
-                resultDiv.innerHTML += `<p>${temple.description}</p>`;
+                resultDiv.innerHTML += `
+                    <article class="card">
+                        <img src="${temple.imageUrl}" alt="${temple.name}">
+                        <div class="card-content">
+                            <h2>${temple.name}</h2>
+                            <p>${temple.description}</p>
+                        </div>
+                    </article>
+                `;
             })
         } else if (beach) {
             data.beaches.forEach(beach => {
-                resultDiv.innerHTML += `<h2>${beach.name}</h2>`;
-                resultDiv.innerHTML += `<img src="${beach.imageUrl}" alt="hjh">`;
-                resultDiv.innerHTML += `<p>${beach.description}</p>`;
+                resultDiv.innerHTML += `
+                    <article class="card">
+                        <img src="${beach.imageUrl}" alt="${beach.name}">
+                        <div class="card-content">
+                            <h2>${beach.name}</h2>
+                            <p>${beach.description}</p>
+                        </div>
+                    </article>
+                `;
             })
+        } else if (allcountries) {
+            data.countries.forEach(country => {
+                country.cities.forEach(city => {
+                    resultDiv.innerHTML += `
+                        <article class="card">
+                            <img src="${city.imageUrl}" alt="${city.name}">
+                            <div class="card-content">
+                                <h2>${city.name}</h2>
+                                <p>${city.description}</p>
+                            </div>
+                        </article>
+                    `;
+                });
+            });
         } else {
           resultDiv.innerHTML = 'Nothing Found';
         }
